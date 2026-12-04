@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Nail Salon & Artistry Studio",
+  "description": "Luxury nail salon, bespoke manicure and pedicure treatments, nail art portfolio, training academy, online appointment booking, and private studio management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

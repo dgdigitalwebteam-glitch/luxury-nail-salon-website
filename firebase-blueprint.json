@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "SalonSettings": {
+      "title": "SalonSettings",
+      "description": "Publicly readable salon brand, contact, location, hours, and editable copy configuration.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "addressLine": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "whatsapp": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "instagramUrl": { "type": "string", "maxLength": 240 },
+        "facebookUrl": { "type": "string", "maxLength": 240 },
+        "openingHours": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "mapLat": { "type": "number" },
+        "mapLng": { "type": "number" },
+        "heroHeadline": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "heroSubheading": { "type": "string", "minLength": 1, "maxLength": 320 },
+        "aboutStory": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "hygienePhilosophy": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "gaMeasurementId": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "businessName",
+        "ownerName",
+        "location",
+        "addressLine",
+        "phone",
+        "whatsapp",
+        "email",
+        "openingHours",
+        "mapLat",
+        "mapLng",
+        "heroHeadline",
+        "heroSubheading",
+        "aboutStory",
+        "hygienePhilosophy",
+        "updatedAt"
+      ]
+    },
+    "NailService": {
+      "title": "NailService",
+      "description": "Luxury nail care or artistry treatment offered by the salon.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "category": { "type": "string", "enum": ["Extensions", "Natural Care", "Spa Pedicure", "Nail Art"] },
+        "description": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "included": { "type": "array" },
+        "startingPrice": { "type": "number" },
+        "durationMinutes": { "type": "integer" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "slug",
+        "category",
+        "description",
+        "included",
+        "startingPrice",
+        "durationMinutes",
+        "imageUrl",
+        "featured",
+        "sortOrder",
+        "active",
+        "updatedAt"
+      ]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Nail artistry portfolio photograph with category and placeholder indicator.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "French Nails",
+            "Chrome Nails",
+            "Minimalist Nails",
+            "Bridal Nails",
+            "Luxury Nail Art",
+            "Gel-X Designs",
+            "Seasonal Designs"
+          ]
+        },
+        "caption": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "isPlaceholder": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "caption", "imageUrl", "isPlaceholder", "sortOrder", "createdAt"]
+    },
+    "BookedSlot": {
+      "title": "BookedSlot",
+      "description": "Non-PII appointment slot lock preventing double bookings.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "time": { "type": "string", "pattern": "^\\d{2}:\\d{2}$", "maxLength": 5 },
+        "bookingId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "time", "bookingId", "status", "createdAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Customer appointment reservation containing private customer contact PII.",
+      "type": "object",
+      "properties": {
+        "referenceNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "serviceId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "serviceTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "servicePrice": { "type": "number" },
+        "preferredDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "preferredTime": { "type": "string", "pattern": "^\\d{2}:\\d{2}$", "maxLength": 5 },
+        "slotId": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}_\\d{2}-\\d{2}$", "maxLength": 24 },
+        "designPreferences": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Completed", "Cancelled"] },
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceNumber",
+        "customerName",
+        "phone",
+        "email",
+        "serviceId",
+        "serviceTitle",
+        "servicePrice",
+        "preferredDate",
+        "preferredTime",
+        "slotId",
+        "designPreferences",
+        "notes",
+        "status",
+        "userId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TrainingCourse": {
+      "title": "TrainingCourse",
+      "description": "Professional nail artistry training course.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "duration": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "price": { "type": "number" },
+        "level": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "syllabus": { "type": "array" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "duration", "price", "level", "syllabus", "active", "sortOrder", "updatedAt"]
+    },
+    "CourseRegistration": {
+      "title": "CourseRegistration",
+      "description": "Student inquiry and registration request for a nail training course.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "courseId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "courseTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "experienceLevel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "phone", "courseId", "courseTitle", "experienceLevel", "notes", "status", "createdAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Client review entry, clearly flagging sample placeholders.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "rating": { "type": "integer" },
+        "review": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "visitDate": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "serviceTag": { "type": "string", "maxLength": 80 },
+        "isSamplePlaceholder": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "rating", "review", "visitDate", "serviceTag", "isSamplePlaceholder", "published", "createdAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "General customer contact message containing private contact PII.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["New", "Replied", "Archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "phone", "subject", "message", "status", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized salon administrator record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{docId}": {
+      "schema": { "$ref": "#/entities/SalonSettings" },
+      "description": "Salon public settings document (settings/public)."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/NailService" },
+      "description": "Nail salon treatment catalog and pricing."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Curated nail art portfolio images."
+    },
+    "/bookedSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/BookedSlot" },
+      "description": "Publicly queryable non-PII slot locks preventing double-booking."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Private customer appointment records."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/TrainingCourse" },
+      "description": "Nail academy courses and masterclasses."
+    },
+    "/courseRegistrations/{regId}": {
+      "schema": { "$ref": "#/entities/CourseRegistration" },
+      "description": "Private student course enrollment requests."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Client testimonials and sample review placeholders."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Private customer contact messages."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role assignment documents."
+    }
+  }
+}
